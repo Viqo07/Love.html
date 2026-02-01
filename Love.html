@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you love me?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffe6f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #popup {
+            text-align: center;
+            background: #fff0f5;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+        button {
+            padding: 20px 40px;
+            font-size: 18px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            margin: 20px;
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+        #yes {
+            background-color: #ff6699;
+            color: white;
+        }
+        #no {
+            background-color: #66ccff;
+            color: white;
+        }
+        #gif {
+            margin-top: 20px;
+            display: none;
+            width: 300px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="popup">
+    <h1>Do you love me?</h1>
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+    <br>
+    <img id="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="Funny gif">
+</div>
+
+<script>
+    const noButton = document.getElementById('no');
+    const yesButton = document.getElementById('yes');
+    const gif = document.getElementById('gif');
+
+    // Make the No button move randomly
+    noButton.addEventListener('mouseenter', () => {
+        const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+        noButton.style.left = x + 'px';
+        noButton.style.top = y + 'px';
+    });
+
+    // Show GIF when Yes is clicked
+    yesButton.addEventListener('click', () => {
+        gif.style.display = 'block';
+        alert("I knew it! 💖");
+    });
+</script>
+
+</body>
+</html>
